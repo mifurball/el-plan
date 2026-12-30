@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040406">
+<title>El Plan</title>
+<meta name="description" content="2027, one day at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23040406'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23e7cf8f'/%3E%3Ccircle cx='8' cy='8' r='1' fill='%23040406'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300&family=Doto:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="boot">
+<div id="comp">
+  <h1 id="title" class="spread" aria-label="El Plan"></h1>
+  <div id="sub" class="spread" aria-label="Day by day"></div>
+  <div id="seg" role="tablist">
+    <canvas id="segfx" aria-hidden="true"></canvas>
+    <button class="sg on" id="t-today" role="tab" aria-selected="true" aria-controls="p-today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M19.4 4.6l-2.8 2.8M7.4 16.6l-2.8 2.8"/></svg>TODAY</button>
+    <button class="sg" id="t-disc" role="tab" aria-selected="false" aria-controls="p-disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>DISC</button>
+    <button class="sg" id="t-year" role="tab" aria-selected="false" aria-controls="p-year"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19.5" cy="8.2" r="1.8" fill="currentColor"/></svg>YEAR</button>
+    <button class="sg" id="t-log" role="tab" aria-selected="false" aria-controls="p-log"><svg viewBox="0 0 24 24"><path d="M5 2.5h14v19H5ZM8.5 7h7M8.5 11h7M8.5 15h4.5"/></svg>LOG</button>
+  </div>
+  <div id="wide"></div>
+  <div id="flip">
+    <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+    <div id="vp"><div id="track">
+      <section class="pane" id="p-today" role="tabpanel" aria-labelledby="t-today">
+        <canvas id="moon" aria-label="A small spacecraft above the Moon, with Earth behind it" role="img"></canvas><pre id="bootlog" aria-hidden="true"></pre>
+        <div id="entry" class="scroll">
+          <div class="cell head"><p class="lbl" id="e-when"></p><h2 id="e-theme"></h2></div>
+          <div class="cell"><p class="lbl">Think</p><p class="txt" id="e-t"></p><button class="chk" id="c-t" aria-pressed="false" aria-label="I carried the thought"></button></div>
+          <div class="cell"><p class="lbl">Say</p><p class="txt" id="e-w"></p><button class="chk" id="c-w" aria-pressed="false" aria-label="I kept to the words"></button></div>
+          <div class="cell"><p class="lbl" id="e-area">Do</p><p class="txt" id="e-a"></p><button class="chk" id="c-a" aria-pressed="false" aria-label="I did the action"></button></div>
+          <div class="cell"><label class="lbl" for="note">Tonight, in one line</label><textarea id="note" rows="1" maxlength="600" placeholder="WHAT CHANGED TODAY?"></textarea></div>
+          <p id="warn" role="status"></p>
+        </div>
+      </section>
+      <section class="pane" id="p-disc" role="tabpanel" aria-labelledby="t-disc">
+        <canvas id="disc" role="img" aria-label="A gold disc with one groove for each day"></canvas>
+        <p class="cap gold">THE GOLDEN YEAR</p><p class="cap r">DRAG TO TILT</p>
+        <div class="panel"><p class="say">EVERY DAY YOU LIVE TURNS ITS GROOVE TO GOLD.</p><div id="bands"></div></div>
+      </section>
+      <section class="pane" id="p-year" role="tabpanel" aria-labelledby="t-year">
+        <canvas id="map" role="img" aria-label="The year as an orbit. Drag around it to pick a day."></canvas>
+        <p class="cap">365 DAYS · ONE ORBIT</p><p class="cap r">DRAG AROUND THE YEAR</p><div id="labels" aria-hidden="true"></div>
+        <div class="panel grid">
+          <div class="cell full"><p class="lbl" id="m-when"></p><button class="val" id="m-open"></button></div>
+          <div class="cell"><p class="lbl">Day</p><p class="val" id="m-day"></p></div>
+          <div class="cell"><p class="lbl" id="m-cl">Until midnight</p><p class="val" id="m-clock"></p></div>
+          <div class="cell"><p class="lbl">Days lived</p><p class="val" id="m-lived"></p></div>
+          <div class="cell"><p class="lbl">Days ahead</p><p class="val" id="m-left"></p></div>
+        </div>
+      </section>
+      <section class="pane" id="p-log" role="tabpanel" aria-labelledby="t-log">
+        <i class="feed l"></i><i class="feed r"></i>
+        <div id="itabs"><button class="it on" id="i-days">DAYS</button><button class="it" id="i-guide">GUIDE</button><span id="ifile">FILE 2027-365</span></div>
+        <div id="sheet" class="scroll"></div>
+      </section>
+    </div></div>
+  </div>
+  <div id="foot">
+    <div id="nav"><button id="prev" aria-label="Previous day">‹</button><button id="date" title="Go to today"></button><button id="next" aria-label="Next day">›</button></div>
+    <button id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path class="off" d="M5 3l16 9-16 9Z"/><path class="on" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg><span>PLAY MUSIC</span></button>
+  </div>
+  <div id="credit"><span id="cr"></span><span id="hint"></span></div>
+</div>
+<template id="guide">
+<h3>EACH DAY</h3>
+<div class="row"><span>MORNING · 10 MIN</span><span>READ THE DAY'S PAGE,<br>THEN THINK, SAY AND DO</span></div>
+<div class="row"><span>MIDDAY · 1 MIN</span><span>COME BACK TO THE THOUGHT</span></div>
+<div class="row"><span>EVENING · 5 MIN</span><span>TICK WHAT YOU LIVED,<br>WRITE ONE LINE, REST</span></div>
+<p>A MISSED DAY NEEDS NO CATCHING UP.</p>
+<h3>EACH WEEK</h3>
+<div class="row"><span>MON · FRI</span><span>WORK</span></div>
+<div class="row"><span>TUE · SAT</span><span>HEALTH</span></div>
+<div class="row"><span>WED</span><span>LEARNING</span></div>
+<div class="row"><span>THU · SUN</span><span>FAMILY</span></div>
+<h3>YOUR TICKS AND NOTES</h3>
+<p>THEY STAY IN THIS BROWSER, ON THIS DEVICE. NO ONE ELSE CAN SEE THEM. CLEARING YOUR BROWSER DATA ERASES THEM, SO SAVE A COPY NOW AND THEN. LOAD IT ON ANOTHER DEVICE TO CARRY ON THERE.</p>
+<button class="btn" id="copy">SAVE A COPY</button><label class="btn">LOAD A COPY<input type="file" id="back" accept=".json,application/json" hidden></label>
+<p id="said" role="status"></p>
+<h3>THE BOOK</h3>
+<p>EACH ENTRY IS A FRESH, PRACTICAL TAKE ON THAT DATE'S PAGE IN TOLSTOY'S A CALENDAR OF WISDOM, NOT A QUOTATION. PAGE NUMBERS ARE THOSE OF THE PDF. ITS SCAN HAS NO PAGES FOR 14 AND 15 OCTOBER, SO THOSE DAYS POINT ELSEWHERE.</p>
+<h3>THE LOOK</h3>
+<p>AFTER <a href="https://claude.ai/artifact/5UfpgXJJSm7r3StfZtEdRm">VOYAGER · ONE LIGHT DAY</a>.</p>
+</template>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
